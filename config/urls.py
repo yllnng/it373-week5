@@ -17,7 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from pages import views as page_views
+from django.conf.urls import handler403, handler404, handler500
 
+handler403 = 'pages.views.csrf_failure'
 handler404 = 'pages.views.page_not_found_view'
 handler500 = 'pages.views.server_error_view'
 

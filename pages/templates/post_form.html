@@ -14,7 +14,19 @@
    <h1>{{ form.instance.pk|yesno:"Edit Post, Create New Post" }}</h1>
    <form method="POST">
       {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">{{ form.instance.pk|yesno:"Update, Save" }}</button>
-   </form>
+      {% for field in form %}
+          <div style="margin-bottom: 10px;">
+              {{ field.label_tag }}<br>
+              {{ field }}
+              
+              {% if field.errors %}
+                  <div style="color: red; font-size: 14px;">
+                      {{ field.errors|striptags }}
+                  </div>
+              {% endif %}
+          </div>
+      {% endfor %}
+      <button type="submit">Submit</button>
+  </form>
+
 {% endblock %}

@@ -23,9 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-nyyle!uacyt9*_r707d*d#7^ok&n!kc0k_756v7mgk)@&+&jso'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+CSRF_FAILURE_VIEW = 'pages.views.csrf_failure'
 
 
 # Application definition

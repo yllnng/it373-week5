@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from .views import test_500, test_403
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -11,4 +12,7 @@ urlpatterns = [
     path('posts/<int:pk>/view/', views.post_view, name='post_view'),
     path('posts/<int:pk>/edit/', views.post_update, name='post_update'),
     path('posts/<int:pk>/delete/', views.post_delete, name='post_delete'),
+    path('post/<int:pk>/comment/', views.add_comment, name='add_comment'),
+    path('test-500/', test_500),
+    path('test-403/', test_403),
 ]
